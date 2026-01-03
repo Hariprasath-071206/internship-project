@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Smart To-Do Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>Smart To-Do Manager</h1>
+        <p>Manage your tasks with priority, due dates, filters & search.</p>
+      </header>
+
+      <!-- Add Task Form -->
+      <form id="task-form" class="task-form">
+        <input
+          type="text"
+          id="task-text"
+          placeholder="What do you need to do?"
+          required
+        />
+
+        <select id="task-priority">
+          <option value="low">Low priority</option>
+          <option value="medium" selected>Medium priority</option>
+          <option value="high">High priority</option>
+        </select>
+
+        <input type="date" id="task-due" />
+
+        <button type="submit">Add Task</button>
+      </form>
+
+      <!-- Controls -->
+      <div class="controls">
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <input type="text" id="search-input" placeholder="Search tasks..." />
+      </div>
+
+      <!-- Task List -->
+      <ul id="task-list"></ul>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

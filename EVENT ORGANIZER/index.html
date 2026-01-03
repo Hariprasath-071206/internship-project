@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Event Organizer Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <!-- LEFT: Form & Filters -->
+      <section class="sidebar">
+        <header class="logo">
+          <h1>Event Organizer</h1>
+          <p>Plan, promote and manage your events.</p>
+        </header>
+
+        <!-- Create / Edit Event Form -->
+        <form id="event-form" class="card form-card">
+          <h2 id="form-title">Create New Event</h2>
+
+          <input type="text" id="title" placeholder="Event title *" required />
+
+          <textarea
+            id="description"
+            rows="3"
+            placeholder="Short description"
+          ></textarea>
+
+          <input
+            type="text"
+            id="location"
+            placeholder="Location (e.g. Chennai, Online)"
+          />
+
+          <div class="row two-cols">
+            <div>
+              <label>Date</label>
+              <input type="date" id="date" />
+            </div>
+            <div>
+              <label>Time</label>
+              <input type="time" id="time" />
+            </div>
+          </div>
+
+          <div class="row two-cols">
+            <div>
+              <label>Category</label>
+              <select id="category">
+                <option value="conference">Conference</option>
+                <option value="workshop">Workshop</option>
+                <option value="meetup">Meet-up</option>
+                <option value="webinar">Webinar</option>
+                <option value="other" selected>Other</option>
+              </select>
+            </div>
+            <div>
+              <label>Capacity</label>
+              <input
+                type="number"
+                id="capacity"
+                min="1"
+                placeholder="e.g. 50"
+              />
+            </div>
+          </div>
+
+          <div class="row two-cols">
+            <div>
+              <label>Status</label>
+              <select id="status">
+                <option value="draft">Draft</option>
+                <option value="published" selected>Published</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+            <label class="checkbox-label">
+              <input type="checkbox" id="featured" />
+              <span>Mark as Featured</span>
+            </label>
+          </div>
+
+          <div class="row form-actions">
+            <button type="submit" class="btn primary" id="save-btn">
+              Save Event
+            </button>
+            <button type="button" class="btn ghost" id="cancel-edit" hidden>
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+
+        <!-- Filters -->
+        <div class="card filters-card">
+          <h3>Filters</h3>
+          <div class="row two-cols">
+            <div>
+              <label>View</label>
+              <select id="status-filter">
+                <option value="all">All</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="past">Past</option>
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+            <div>
+              <label>Category</label>
+              <select id="category-filter">
+                <option value="all">All</option>
+                <option value="conference">Conference</option>
+                <option value="workshop">Workshop</option>
+                <option value="meetup">Meet-up</option>
+                <option value="webinar">Webinar</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row two-cols">
+            <div>
+              <label>Sort by date</label>
+              <select id="sort-select">
+                <option value="upcoming">Upcoming first</option>
+                <option value="newest">Newest created</option>
+                <option value="oldest">Oldest created</option>
+              </select>
+            </div>
+          </div>
+
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search by title or location"
+          />
+        </div>
+      </section>
+
+      <!-- RIGHT: Stats & Event List -->
+      <main class="content">
+        <!-- Stats -->
+        <section class="stats card">
+          <div class="stat">
+            <p>Total events</p>
+            <h2 id="stat-total">0</h2>
+          </div>
+          <div class="stat">
+            <p>Upcoming</p>
+            <h2 id="stat-upcoming">0</h2>
+          </div>
+          <div class="stat">
+            <p>Past</p>
+            <h2 id="stat-past">0</h2>
+          </div>
+        </section>
+
+        <!-- Event list -->
+        <section class="card list-card">
+          <div class="list-header">
+            <h2>Events</h2>
+            <button id="clear-all" class="btn danger small">Clear All</button>
+          </div>
+          <ul id="event-list" class="event-list"></ul>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
